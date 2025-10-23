@@ -1,0 +1,97 @@
+<div class="container mx-auto p-8">
+  <h1 class="text-3xl font-bold mb-6 text-center">Buscador de Pokemon</h1>
+  
+  <div class="max-w-md mx-auto mb-8">
+    <div class="flex">
+      <input 
+        type="text" 
+        [(ngModel)]="pokemonName" 
+        (keyup.enter)="searchPokemon()"
+        placeholder="Ingresa el nombre de un Pokemon" 
+        class="flex-grow px-4 py-2 border rounded-l focus:outline-none focus:ring-2 focus:ring-blue-500"
+      >
+      <button 
+        (click)="searchPokemon()" 
+        class="bg-blue-500 text-white px-6 py-2 rounded-r hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500"
+      >
+        Buscar
+      </button>
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="text-center">
+    <p class="text-lg">Cargando...</p>
+  </div>
+
+  <div *ngIf="error" class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded max-w-md mx-auto mb-4">
+    <p>{{ error }}</p>
+  </div>
+
+  <!-- Lista de Pokemon -->
+  <div *ngIf="pokemonList.length > 0 && !pokemon" class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+    <div 
+      *ngFor="let poke of pokemonList" 
+      class="bg-white rounded-lg shadow-md p-4 cursor-pointer hover:shadow-lg transition-shadow"
+      (click)="loadPokemonDetails(poke.name)"
+    >
+      <p class="text-center font-medium capitalize">{{ poke.name }}</p>
+    </div>
+  </div>
+
+  <!-- Detalles del Pokemon -->
+  <div *ngIf="pokemon && !loading" class="max-w-md mx-auto bg-white rounded-lg shadow-md overflow-hidden">
+    <div class="p-4">
+      <button 
+        (click)="pokemon = null" 
+        class="mb-4 px-3 py-1 bg-gray-200 text-gray-700 rounded hover:bg-gray-300"
+      >
+        ← Volver a la lista
+      </button>
+      
+      <div class="flex justify-center">
+        <img 
+          [src]="pokemon.sprites.front_default" 
+          [alt]="pokemon.name" 
+          class="w-32 h-32 object-contain"
+        >
+      </div>
+      
+      <h2 class="text-2xl font-bold text-center capitalize mb-4">{{ pokemon.name }}</h2>
+      
+      <div class="grid grid-cols-2 gap-4 mb-4">
+        <div class="text-center">
+          <p class="text-gray-600">Altura</p>
+          <p class="font-semibold">{{ pokemon.height / 10 }} m</p>
+        </div>
+        <div class="text-center">
+          <p class="text-gray-600">Peso</p>
+          <p class="font-semibold">{{ pokemon.weight / 10 }} kg</p>
+        </div>
+      </div>
+      
+      <div class="mb-4">
+        <p class="text-gray-600 mb-2">Tipos:</p>
+        <div class="flex flex-wrap gap-2">
+          <span 
+            *ngFor="let type of pokemon.types" 
+            class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm capitalize"
+          >
+            {{ type.type.name }}
+          </span>
+        </div>
+      </div>
+      
+      <div>
+        <p class="text-gray-600 mb-2">Habilidades:</p>
+        <div class="flex flex-wrap gap-2">
+          <span 
+            *ngFor="let ability of pokemon.abilities" 
+            class="px-3 py-1 bg-gray-100 text-gray-800 rounded-full text-sm capitalize"
+          >
+            {{ ability.ability.name }}
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
